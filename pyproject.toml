@@ -1,0 +1,38 @@
+[project]
+name = "multimodal-data-engineering"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "白雪姬", email = "1971173893@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "transformers>=5.27.0",
+    "datasets>=5.2.0",
+    "accelerate>=1.16.0",
+    "scikit-learn>=1.9.1",
+    "pillow>=13.0.0",
+    "huggingface-hub>=2.6.0",
+]
+
+[project.scripts]
+multimodal-data-engineering = "multimodal_data_engineering:main"
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://mirrors.aliyun.com/pytorch-wheels/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { path = "wheels/torch-2.11.0+cu128-cp313-cp313-win_amd64.whl" }
+torchvision = { path = "wheels/torchvision-0.26.0+cu128-cp313-cp313-win_amd64.whl" }
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
